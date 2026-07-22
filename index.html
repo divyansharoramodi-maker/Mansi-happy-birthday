@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mansi</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #0a1a45;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* ===== BALLOONS ===== */
+        .balloons-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: floatUp linear infinite;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 20px;
+            background: rgba(255,255,255,0.5);
+        }
+
+        @keyframes floatUp {
+            0%   { bottom: -150px; opacity: 0; transform: translateX(0) rotate(0deg); }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { bottom: 110vh; opacity: 0; transform: translateX(var(--drift)) rotate(var(--spin)); }
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti-piece {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            top: -10px;
+            animation: confettiFall linear infinite;
+            z-index: 0;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        @keyframes confettiFall {
+            0%   { top: -10px; opacity: 1; transform: rotate(0deg) translateX(0); }
+            100% { top: 110vh; opacity: 0.3; transform: rotate(720deg) translateX(var(--cx)); }
+        }
+
+        /* ===== SPARKLES ===== */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 1.2rem;
+            animation: twinkle ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+            50%       { opacity: 1; transform: scale(1.2) rotate(180deg); }
+        }
+
+        /* ===== STARS ===== */
+        .star-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== GARLAND ===== */
+        .garland {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 5;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .garland svg { width: 100%; }
+
+        .bulb {
+            animation: bulbGlow 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes bulbGlow {
+            0%   { filter: drop-shadow(0 0 4px currentColor) brightness(1); }
+            100% { filter: drop-shadow(0 0 12px currentColor) brightness(1.5); }
+        }
+
+        /* ===== SLIDE SHOW ===== */
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            z-index: 2;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .slide.active { display: flex; }
+
+        /* ===== SLIDE ANIMATION CLASSES ===== */
+        /* 1. Fade In */
+        .anim-fade {
+            animation: animFade 0.9s ease forwards;
+        }
+        @keyframes animFade {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        /* 2. Zoom In */
+        .anim-zoom {
+            animation: animZoom 0.8s cubic-bezier(0.22,1,0.36,1) forwards;
+        }
+        @keyframes animZoom {
+            from { transform: scale(0.6); opacity: 0; }
+            to   { transform: scale(1);   opacity: 1; }
+        }
+
+        /* 3. Slide from Left */
+        .anim-slideLeft {
+            animation: animSlideLeft 0.8s cubic-bezier(0.22,1,0.36,1) forwards;
+        }
+        @keyframes animSlideLeft {
+            from { transform: translateX(-80px); opacity: 0; }
+            to   { transform: translateX(0);      opacity: 1; }
+        }
+
+        /* 4. Slide from Right */
+        .anim-slideRight {
+            animation: animSlideRight 0.8s cubic-bezier(0.22,1,0.36,1) forwards;
+        }
+        @keyframes animSlideRight {
+            from { transform: translateX(80px); opacity: 0; }
+            to   { transform: translateX(0);    opacity: 1; }
+        }
+
+        /* 5. Slide from Top */
+        .anim-slideTop {
+            animation: animSlideTop 0.8s cubic-bezier(0.22,1,0.36,1) forwards;
+        }
+        @keyframes animSlideTop {
+            from { transform: translateY(-80px); opacity: 0; }
+            to   { transform: translateY(0);      opacity: 1; }
+        }
+
+        /* 6. Slide from Bottom */
+        .anim-slideBottom {
+            animation: animSlideBottom 0.8s cubic-bezier(0.22,1,0.36,1) forwards;
+        }
+        @keyframes animSlideBottom {
+            from { transform: translateY(80px); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
+        }
+
+        /* 7. Rotate In */
+        .anim-rotate {
+            animation: animRotate 0.9s cubic-bezier(0.22,1,0.36,1) forwards;
+        }
+        @keyframes animRotate {
+            from { transform: rotate(-15deg) scale(0.8); opacity: 0; }
+            to   { transform: rotate(0deg)   scale(1);   opacity: 1; }
+        }
+
+        /* 8. Flip In Y */
+        .anim-flipY {
+            animation: animFlipY 0.9s cubic-bezier(0.22,1,0.36,1) forwards;
+            perspective: 800px;
+        }
+        @keyframes animFlipY {
+            from { transform: rotateY(90deg); opacity: 0; }
+            to   { transform: rotateY(0deg);  opacity: 1; }
+        }
+
+        /* 9. Bounce In */
+        .anim-bounce {
+            animation: animBounce 0.9s cubic-bezier(0.34,1.56,0.64,1) forwards;
+        }
+        @keyframes animBounce {
+            from { transform: scale(0.3); opacity: 0; }
+            to   { transform: scale(1);   opacity: 1; }
+        }
+
+        /* 10. Swing In */
+        .anim-swing {
+            animation: animSwing 0.9s cubic-bezier(0.22,1,0.36,1) forwards;
+            transform-origin: top center;
+        }
+        @keyframes animSwing {
+            from { transform: rotate(-30deg) translateY(-40px); opacity: 0; }
+            to   { transform: rotate(0deg)   translateY(0);     opacity: 1; }
+        }
+
+        /* 11. Blur In */
+        .anim-blur {
+            animation: animBlur 1s ease forwards;
+        }
+        @keyframes animBlur {
+            from { filter: blur(20px); opacity: 0; }
+            to   { filter: blur(0px);  opacity: 1; }
+        }
+
+        /* 12. Expand In */
+        .anim-expand {
+            animation: animExpand 0.8s cubic-bezier(0.22,1,0.36,1) forwards;
+        }
+        @keyframes animExpand {
+            from { transform: scaleX(0.1) scaleY(0.5); opacity: 0; }
+            to   { transform: scaleX(1)   scaleY(1);   opacity: 1; }
+        }
+
+        .slide img {
+            max-width: 90%;
+            max-height: 60vh;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 180, 255, 0.4);
+        }
+
+        .info { margin-top: 20px; }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            text-shadow: 0 0 20px rgba(255,150,255,0.8);
+        }
+
+        p { font-size: 1rem; }
+
+        .first-slide p {
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* ===== DOTS ===== */
+        .dots {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .dot {
+            height: 10px;
+            width: 10px;
+            margin: 5px;
+            background: white;
+            display: inline-block;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .dot.active { opacity: 1; }
+
+        /* ===== BIRTHDAY TEXT BANNER ===== */
+        .birthday-banner {
+            position: fixed;
+            bottom: 50px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            color: #ffcef3;
+            text-shadow: 0 0 10px #ff69b4;
+            animation: bannerPulse 2s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes bannerPulse {
+            0%, 100% { opacity: 0.7; }
+            50%       { opacity: 1; }
+        }
+
+        /* ===== MUSIC BUTTON ===== */
+        .music-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 20;
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+            transition: background 0.3s;
+        }
+
+        .music-btn:hover { background: rgba(255,255,255,0.3); }
+
+        /* ===== VOICE BUTTON (last slide) ===== */
+        .voice-btn {
+            margin-top: 18px;
+            padding: 10px 28px;
+            border-radius: 30px;
+            border: 2px solid rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            backdrop-filter: blur(6px);
+            transition: background 0.3s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 5;
+        }
+        .voice-btn:hover {
+            background: rgba(255,105,180,0.35);
+            transform: scale(1.05);
+        }
+        .voice-btn.playing {
+            background: rgba(255,105,180,0.5);
+            animation: voicePulse 1s ease-in-out infinite;
+        }
+        @keyframes voicePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,105,180,0.6); }
+            50%       { box-shadow: 0 0 0 10px rgba(255,105,180,0); }
+        }
+
+        /* ===== LAST SLIDE SPECIAL ===== */
+        .final-msg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 50;
+            background: rgba(59,10,69,0.92);
+            text-align: center;
+            padding: 30px;
+        }
+
+        .final-msg.show { display: flex; }
+
+        .final-msg h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ffb3ec;
+            animation: finalPop 0.6s ease-out;
+        }
+
+        .final-msg p {
+            font-size: 1.2rem;
+            color: #ffd6f5;
+            margin-top: 10px;
+        }
+
+        @keyframes finalPop {
+            0%   { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Mobile */
+        @media(max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+            p  { font-size: 0.9rem; }
+            .final-msg h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== DECORATIVE BACKGROUND LAYERS ===== -->
+<div class="balloons-container" id="balloonsContainer"></div>
+<canvas class="star-bg" id="starCanvas"></canvas>
+<div class="garland" id="garland"></div>
+
+<!-- ===== MUSIC TOGGLE ===== -->
+<button class="music-btn" id="musicBtn" title="Toggle Music">🎵</button>
+
+<!-- ===== BIRTHDAY SONG (MP3 FILE) ===== -->
+<audio id="birthdaySong" loop>
+    <source src="birthday song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== VOICE RECORDING AUDIO ===== -->
+<audio id="voiceRecording">
+    <source src="voice.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== SLIDESHOW ===== -->
+<div class="slider">
+
+    <!-- FIRST SLIDE (NO IMAGE) -->
+    <div class="slide active first-slide">
+        <h1>Happy Birthday Mansi🎂</h1>
+        <p>
+    Today, <b>25th July</b>, is special because it's the day you came into this world.
+    Your energy, your hard work, and your genuine personality have earned you a solid place in my life.
+    You're not just someone I met in class — you turned into a friend I can actually count on.
+    From awkward classmates to hackathon teammates to real friends, this journey has been worth it.
+    Wishing you a year full of good health, success, and everything you're working towards.
+    <b>Happy Birthday! 🎉</b>
+</p>
+    </div>
+
+    <div class="slide">
+        <img src="photo1.jpeg">
+        <div class="info">
+            <h1>Serene soul</h1>
+            <p>Happy Birthday to someone I didn't expect to become a good friend, but I'm glad it happened. </p>
+            
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="photo2.jpeg">
+        <div class="info">
+            <h1>Serious look</h1>
+            <p>Never thought a random classmate would end up becoming a solid friend — but that's how it worked out. 🎂</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="photo3.jpeg">
+        <div class="info">
+            <h1>Cultural</h1>
+            <p>Started with "hi-hello" in class, now it's inside jokes and easy conversations — that's how friendships are supposed to grow.</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="photo4.jpeg">
+        <div class="info">
+            <h1>Cheerful</h1>
+            <p>Didn't expect much from a first-year classmate, but you turned out to be one of the good ones.</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="photo5.jpeg">
+        <div class="info">
+            <h1>Irritable</h1>
+            <p>Hackathons didn't just teach us to code better, they turned us into an actual team😊</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="photo6.jpeg">
+        <div class="info">
+            <h1>Always smiling</h1>
+            <p>Real friendships aren't instant — they're built over time</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="photo8.jpeg">
+        <div class="info">
+            <h1>Trustworthy</h1>
+            <p>You're not just reliable on a team, you're genuinely a good person to have around. 😊</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="photo7.jpeg">
+        <div class="info">
+            <h1>Funny</h1>
+            <p>Every team needs a person like you — things actually get done, and it's not boring either. 💫 </p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="photo9.jpeg">
+        <div class="info">
+            <h1>Brave</h1>
+            <p>The respect I have for you now started from small, random moments back in the day.</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="photo10.jpeg">
+        <div class="info">
+            <h1>Childhood Cutie</h1>
+            <p>Still can't believe this little one turned into the person who now debugs code better than she probably built sandcastles back then. 💻</p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="photo11.jpeg">
+        <div class="info">
+            <h1>Innocent</h1>
+            <p>Look at this little troublemaker — no idea back then she'd turn into someone this reliable.💫 </p>
+        </div>
+    </div>
+
+    <!-- LAST SLIDE — voice automatic play hogi -->
+    <div class="slide" id="lastSlide">
+        <img src="photo12.jpeg">
+        <div class="info">
+            <h1><p>Preety</p></h1>
+            <P>Proud of how this went from "just classmates" to "actual friends who've got each other's back."</P>    
+            <P>Happy Birthday Again 🎉</P>
+            <p>Stay blessed always ❤️</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===== DOTS ===== -->
+<div class="dots"></div>
+
+<!-- ===== BIRTHDAY BANNER ===== -->
+<div class="birthday-banner">🎀 Happy Birthday Mansi 🎀</div>
+
+<!-- ===== FINAL MESSAGE OVERLAY ===== -->
+<div class="final-msg" id="finalMsg">
+    <div style="font-size:4rem; animation: finalPop 0.8s ease-out;">🎂</div>
+    <h1>Today is special because it's all about you"</h1>
+    <p style="font-size:1.5rem; margin-top:15px;"></p>
+    <button onclick="document.getElementById('finalMsg').classList.remove('show')"
+        style="margin-top:25px; padding:10px 25px; border-radius:25px; border:none;
+               background:linear-gradient(135deg,#ff69b4,#c026d3); color:white;
+               font-size:1rem; cursor:pointer; font-family:Poppins,sans-serif;">
+        ← Wapas Jaao
+    </button>
+</div>
+
+<script>
+// ============================================================
+//  BIRTHDAY SONG — MP3 file se play hoga (loop enabled on audio tag)
+// ============================================================
+const songAudio = document.getElementById('birthdaySong');
+let musicPlaying = false;
+
+function startMusic() {
+    songAudio.play().catch(() => {});
+    musicPlaying = true;
+    document.getElementById('musicBtn').textContent = '🔊';
+}
+
+function stopMusic() {
+    songAudio.pause();
+    musicPlaying = false;
+    document.getElementById('musicBtn').textContent = '🎵';
+}
+
+document.getElementById('musicBtn').addEventListener('click', () => {
+    if (!musicPlaying) {
+        startMusic();
+    } else {
+        stopMusic();
+    }
+});
+
+// Auto-start music on first user interaction
+document.body.addEventListener('click', function autoStart() {
+    if (!musicPlaying) startMusic();
+    document.body.removeEventListener('click', autoStart);
+}, { once: true });
+
+// ============================================================
+//  VOICE RECORDING — last slide par automatic play (2 sec baad)
+// ============================================================
+const voiceAudio = document.getElementById('voiceRecording');
+
+function playVoiceAuto() {
+    voiceAudio.currentTime = 0;
+    voiceAudio.play().catch(() => {});
+}
+
+function toggleVoice() {} // kept empty to avoid errors
+
+// ============================================================
+//  BALLOONS
+// ============================================================
+const balloonColors = [
+    '#ff69b4','#ff4da6','#c026d3','#a855f7',
+    '#f97316','#facc15','#34d399','#60a5fa','#f472b6'
+];
+
+const container = document.getElementById('balloonsContainer');
+
+function createBalloon() {
+    const b = document.createElement('div');
+    b.classList.add('balloon');
+    const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+    const left  = Math.random() * 100;
+    const size  = 35 + Math.random() * 30;
+    const dur   = 6 + Math.random() * 8;
+    const delay = Math.random() * 5;
+    const drift = (Math.random() - 0.5) * 120;
+    const spin  = (Math.random() - 0.5) * 40 + 'deg';
+
+    b.style.cssText = `
+        left: ${left}%;
+        width: ${size}px;
+        height: ${size * 1.3}px;
+        background: radial-gradient(circle at 35% 35%, ${color}cc, ${color});
+        animation-duration: ${dur}s;
+        animation-delay: -${delay}s;
+        --drift: ${drift}px;
+        --spin: ${spin};
+        box-shadow: inset -5px -5px 15px rgba(0,0,0,0.2);
+    `;
+    container.appendChild(b);
+    setTimeout(() => b.remove(), (dur + delay) * 1000 + 500);
+}
+
+setInterval(createBalloon, 600);
+for (let i = 0; i < 12; i++) setTimeout(createBalloon, i * 300);
+
+// ============================================================
+//  CONFETTI
+// ============================================================
+const confettiColors = ['#ff69b4','#facc15','#34d399','#60a5fa','#f97316','#c026d3','#fff'];
+
+function spawnConfetti() {
+    const c = document.createElement('div');
+    c.classList.add('confetti-piece');
+    const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+    const left  = Math.random() * 100;
+    const dur   = 3 + Math.random() * 5;
+    const cx    = (Math.random() - 0.5) * 200 + 'px';
+    const size  = 5 + Math.random() * 8;
+    const shape = Math.random() > 0.5 ? '50%' : '2px';
+
+    c.style.cssText = `
+        left: ${left}%;
+        width: ${size}px;
+        height: ${size}px;
+        background: ${color};
+        border-radius: ${shape};
+        animation-duration: ${dur}s;
+        animation-delay: -${Math.random() * dur}s;
+        --cx: ${cx};
+    `;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), (dur + 1) * 1000);
+}
+
+setInterval(spawnConfetti, 200);
+for (let i = 0; i < 30; i++) setTimeout(spawnConfetti, i * 100);
+
+// ============================================================
+//  SPARKLES
+// ============================================================
+const sparkleEmojis = ['✨','⭐','💫','🌟','💖','🎉','🎊','🌸'];
+
+function spawnSparkle() {
+    const s = document.createElement('div');
+    s.classList.add('sparkle');
+    s.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+    s.style.cssText = `
+        left: ${Math.random() * 95}%;
+        top:  ${Math.random() * 90}%;
+        animation-duration: ${1.5 + Math.random() * 2}s;
+        animation-delay: ${Math.random() * 3}s;
+        font-size: ${0.8 + Math.random() * 1}rem;
+    `;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 6000);
+}
+
+setInterval(spawnSparkle, 400);
+for (let i = 0; i < 20; i++) setTimeout(spawnSparkle, i * 200);
+
+// ============================================================
+//  TWINKLING STARS (canvas)
+// ============================================================
+const canvas = document.getElementById('starCanvas');
+const ctx2 = canvas.getContext('2d');
+canvas.width  = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const stars = Array.from({ length: 80 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.5 + 0.3,
+    speed: Math.random() * 0.02 + 0.005,
+    phase: Math.random() * Math.PI * 2
+}));
+
+function drawStars(ts) {
+    ctx2.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+        const alpha = 0.3 + 0.7 * Math.abs(Math.sin(ts * s.speed + s.phase));
+        ctx2.beginPath();
+        ctx2.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx2.fillStyle = `rgba(255,255,255,${alpha})`;
+        ctx2.fill();
+    });
+    requestAnimationFrame(drawStars);
+}
+requestAnimationFrame(drawStars);
+
+window.addEventListener('resize', () => {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+// ============================================================
+//  GARLAND (fairy lights)
+// ============================================================
+function buildGarland() {
+    const w = window.innerWidth;
+    const bulbColors = ['#ff69b4','#facc15','#60a5fa','#34d399','#f97316','#c026d3','#fff'];
+    const count = Math.floor(w / 60);
+    const step  = w / count;
+    const amp   = 18;
+
+    let pathD = `M 0 ${amp}`;
+    let bulbs = '';
+
+    for (let i = 0; i <= count; i++) {
+        const x = i * step;
+        const y = amp + amp * Math.sin(i * Math.PI * 0.6);
+        if (i > 0) pathD += ` L ${x} ${y}`;
+
+        const c = bulbColors[i % bulbColors.length];
+        const delay = (i * 0.15).toFixed(2);
+        bulbs += `<circle class="bulb" cx="${x}" cy="${y + 8}" r="6" fill="${c}" style="color:${c}; animation-delay:${delay}s"/>`;
+    }
+
+    document.getElementById('garland').innerHTML = `
+        <svg viewBox="0 0 ${w} ${amp * 3}" height="${amp * 3}" preserveAspectRatio="none"
+             xmlns="http://www.w3.org/2000/svg">
+            <path d="${pathD}" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"/>
+            ${bulbs}
+        </svg>`;
+}
+
+buildGarland();
+window.addEventListener('resize', buildGarland);
+
+// ============================================================
+//  SLIDESHOW — alag-alag animations ke saath
+// ============================================================
+
+// Har slide ke liye alag animation assign ki gayi hai
+const slideAnimations = [
+    null,               // slide 0 (first slide — no image, no anim needed)
+    'anim-zoom',        // slide 1 — zoom
+    'anim-slideLeft',   // slide 2 — left se aayegi
+    'anim-slideRight',  // slide 3 — right se aayegi
+    'anim-bounce',      // slide 4 — bounce
+    'anim-flipY',       // slide 5 — flip
+    'anim-slideBottom', // slide 6 — neeche se
+    'anim-rotate',      // slide 7 — rotate
+    'anim-blur',        // slide 8 — blur se clear
+    'anim-slideTop',    // slide 9 — upar se
+    'anim-expand',      // slide 10 — expand
+    'anim-swing',       // slide 11 — swing
+    'anim-fade',        // slide 12 — fade
+    'anim-zoom',        // slide 13 (last) — zoom
+];
+
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const dotsContainer = document.querySelector('.dots');
+
+slides.forEach((_, i) => {
+    let dot = document.createElement('span');
+    dot.classList.add('dot');
+    if (i === 0) dot.classList.add('active');
+    dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll('.dot');
+
+function showSlide(index) {
+    // Pehle wali slide se animation class hata do
+    slides.forEach((s, i) => {
+        s.classList.remove('active');
+        // Remove all anim classes
+        slideAnimations.forEach(cls => { if (cls) s.classList.remove(cls); });
+    });
+    dots.forEach(d => d.classList.remove('active'));
+
+    const slide = slides[index];
+    slide.classList.add('active');
+    dots[index].classList.add('active');
+
+    // Animation class lagao (if any)
+    const animClass = slideAnimations[index];
+    if (animClass) {
+        // Re-trigger animation: remove then add with slight delay
+        slide.classList.remove(animClass);
+        void slide.offsetWidth; // reflow
+        slide.classList.add(animClass);
+
+        // Image ko bhi animate karo
+        const img = slide.querySelector('img');
+        if (img) {
+            img.style.animation = 'none';
+            void img.offsetWidth;
+            img.style.animation = '';
+            img.classList.remove(animClass);
+            void img.offsetWidth;
+            img.classList.add(animClass);
+        }
+    }
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+
+    // Show final message when last slide reached
+    if (currentSlide === slides.length - 1) {
+        // Voice 2 sec baad automatically play hogi
+        setTimeout(() => { playVoiceAuto(); }, 2000);
+        setTimeout(() => {
+            document.getElementById('finalMsg').classList.add('show');
+        }, 3500);
+    }
+}
+
+setInterval(nextSlide, 4000);
+</script>
+
+</body>
+</html>
